@@ -3,12 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "typedoc --options typedoc.json"
+    "build": "node patch-typedoc.mjs && typedoc --options typedoc.json"
   },
   "devDependencies": {
     "@types/node": "22.19.21",
     "typedoc": "0.28.20",
     "typedoc-plugin-markdown": "4.13.0",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "typedoc": {
+      "minimatch": "^11.0.1"
+    }
   }
 }
